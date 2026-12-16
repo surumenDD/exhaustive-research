@@ -1,0 +1,98 @@
+# 種類<TAB>経路の ID<TAB>段（core＝low でも必須、full＝med・high で必須）<TAB>要約（詳しくは routes/<種類>.md）。route_ledger.py が読む。
+# ここにある経路を全部「済み」（hit・zero・blocked・user）にするまで、その種類について「無い」と書かない。
+# 新しく効いた経路は、この表と routes/<種類>.md の両方に書き足す。
+x	yahoo-realtime	core	Yahoo!リアルタイム検索の API（yrt.py。AND が効く、直近約 1 か月、日本語の索引）
+x	yahoo-id	full	Yahoo の「ID:<名前> <語>」（時系列に出ない返信が出る）
+x	yahoo-media	full	Yahoo の mtype=image / video
+x	nitter-curl	core	検索が通る nitter を curl（xmirror.py search、1 語）
+x	nitter-browser	full	Anubis 系の nitter をブラウザで（検索・プロフィールの時系列）
+x	fxtwitter-post	core	api.fxtwitter.com で投稿 1 件（削除済み・年齢制限つきでも本文が出ることがある）
+x	fxtwitter-timeline	full	api.fxtwitter.com/2/profile/<名前>/statuses（cursor で遡る）
+x	oembed-verify	full	imozuru-x の x_verify.py で照合（VERIFIED だけを本文に載せる）
+x	grok	full	imozuru-x の x_search.py（引用一覧・スレッド。回数を節約する）
+x	wayback-twitter	full	Wayback の CDX で twitter.com/<名前>/status/*（凍結・削除のアカウント）
+x	websearch-site	full	WebSearch の site:x.com と各言語の語
+x	follow-links	core	出た投稿のリンク先（GitHub・note・ツールのサイト）を取りに行く
+sns	bsky-search	core	Bluesky の searchPosts（fedi.py bsky、ログインなし）
+sns	bsky-author	full	Bluesky の getAuthorFeed で作り手の全件
+sns	mastodon	core	mastodon.social のタグと accounts/lookup（403 のインスタンスのアカウントも読める）
+sns	misskey	core	Misskey.io の search-by-tag（fedi.py misskey-tag）
+sns	pawoo	full	Pawoo のタグ（fedi.py pawoo-tag）
+sns	threads	full	Threads のプロフィールを利用者の Chrome で（直近の数本）
+sns	telegram	full	t.me/s/<チャンネル>
+sns	plurk	full	Plurk
+sns	tumblr	full	Tumblr のタグ
+code	gh-repos	core	gh search repos・GitHub topics
+code	gh-commits	core	gh search commits でエージェントの印×語（Co-Authored-By など）
+code	gh-code	core	gh の code 検索
+code	gh-graphql	full	GraphQL でリポジトリを一括（直近 100 コミットの共著を数える）
+code	gh-clone	core	clone してコードと git log を読む（ファイル名:行で示す）
+code	gh-issues	full	gh search issues・Discussions（GraphQL）・Gist
+code	gh-forks	full	フォークの compare で手入れを数える
+code	sourcegraph	full	Sourcegraph の公開検索（.api/search/stream）
+code	grep-app	full	grep.app の API
+code	gitlab	full	GitLab の API
+code	gitgud	full	gitgud.io の全プロジェクト
+code	hf-spaces	full	Hugging Face Spaces の検索
+code	registries	full	npm・PyPI・crates.io・Godot Asset Library・unpkg
+code	software-heritage	full	Software Heritage
+web	websearch	core	WebSearch（各言語・俗称・言い換え）
+web	fetch	core	imozuru の fetch.py（OK でも本文の語を grep して枠だけでないか確かめる）
+web	browser	core	ego-browser で開いて本文を保存（JS 描画・403・短すぎ）
+web	user-chrome	full	利用者の Chrome（ログイン済み・同一オリジンの fetch）
+web	site-search	core	サイト内の検索（URL の型を見つける）
+web	site-api	full	サイトの内部 API・WordPress の REST・Nuxt の API・sitemap
+web	author-channels	full	著者の他の発信（ブログ・GitHub・別の SNS・プロフィール）
+web	backlinks	full	引用元・リンク元・被引用をたどる
+archive	wayback	core	web.archive.org の CDX と /web/<ts>id_/<URL>（curl は通る）
+archive	archive-ph	full	archive.ph
+archive	reddit-archives	core	pullpush・arctic-shift
+archive	chan-archives	full	4chan の過去ログ（desuarchive・b4k・warosu）と公式の読み取り API
+archive	jp-boards	full	5ch の dat・find.5ch.net、ふたばの tsumanne.net
+jp-blog	zenn	core	Zenn の API（jpblog.py、AND が効く）
+jp-blog	qiita	core	Qiita の API（jpblog.py、ほぼ OR）
+jp-blog	note	core	note の検索 API と creators/<user>/contents・notes/<key>
+forum	reddit	core	www.reddit.com の検索をブラウザで（sub ごと、relevance、t=year）
+forum	redlib	full	redlib のインスタンス
+forum	discourse	core	Discourse の URL に .json
+forum	flarum	full	Flarum の API（Spine・Live2D のコミュニティ）
+forum	hn	core	HN Algolia
+forum	devto	full	dev.to の API
+forum	lemmy	full	Lemmy のインスタンス
+doujin	ci-en	core	Ci-en の検索（1 語）・作り手の記事一覧・フォロワー限定（利用者の Chrome）
+doujin	fanbox	core	FANBOX の API（post.listTagged・creator.search・post.info）
+doujin	fantia	full	Fantia の投稿検索（keyword_type=all）と /api/v1/posts
+doujin	dlsite	core	DLsite の fsr の検索・product.json・fetchRevision・レビュー API
+doujin	booth	core	BOOTH の ?adult=only の検索と商品の HTML
+doujin	fanza	full	FANZA 同人の一覧（article=ai など）とアップデート情報
+doujin	patreon	full	Patreon の公開投稿の API・SubscribeStar の公開投稿
+games	itch	core	itch.io のタグ（ai-code・tag-adult など）と AI Disclosure 欄
+games	itch-build	core	itch のブラウザ版（html-classic.itch.zone）の JS・pck を curl で読む
+games	steam	core	Steam の AI 生成コンテンツの開示欄・タグ検索・ニュース API
+games	newgrounds	full	Newgrounds（利用者の Chrome の同一オリジンの fetch、本体は CDN）
+games	portals	full	Gamcore・lewdgames（WordPress の REST）・erogemy・elog
+games	vndb	full	VNDB の API・エロゲー批評空間
+games	nexus	full	Nexus Mods の GraphQL
+games	jp-portals	full	unityroom・PLiCy・ニコニコのゲーム
+video	youtube	core	YouTube の検索（ブラウザ）・説明文（yt-dlp -J）
+video	youtube-subs	core	字幕（yt-dlp → vtt2md.py）
+video	youtube-comments	full	コメント（yt-dlp --write-comments）
+video	bilibili	core	Bilibili の検索（yt-dlp bilisearch50:）・記事 API・recArchivesByKeywords
+video	nicovideo	full	ニコニコのスナップショット検索 API
+papers	scholar	core	imozuru の scholar.py・OpenAlex（被引用）
+papers	jp-papers	core	CiNii OpenSearch・IPSJ
+papers	author-repos	core	論文が取れないときは著者の GitHub・ページ
+cn-kr	dcinside	core	DCinside（search.dcinside.com、本文はブラウザ、ギャログ）
+cn-kr	naver	core	Naver のブログ・カフェ
+cn-kr	cn-sites	core	知乎・百度贴吧・NGA・linux.do・CSDN
+cn-kr	arca	full	arca.live
+binaries	zip-range	core	zip を範囲指定で目次だけ読む（zipls.py）・7-Zip で必要なファイルだけ
+binaries	godot	core	Godot の pck（埋め込み PCK）・.gdc
+binaries	unity	core	Unity の ScriptingAssemblies.json・global-metadata・IL2CPP の wasm・Mono の ilspycmd
+binaries	electron	core	Electron の app.asar（asar_read.py）
+binaries	rpgmaker	full	RPGツクール MZ・MV の plugins.js と各プラグイン
+binaries	renpy	full	Ren'Py の game.zip の .rpy
+provenance	coauthor	core	git log の Co-Authored-By・Generated with を数える
+provenance	build-traces	core	ビルドに残ったエージェントの痕跡（webscan.py）
+provenance	store-disclosure	core	ストアの AI 開示欄（itch・Steam・DLsite・BOOTH・FANZA）
+provenance	blame	full	GraphQL の blame で行ごとにコミットの著者を割り当てる
