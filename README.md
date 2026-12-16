@@ -12,7 +12,11 @@
 ln -s <このリポジトリ>/skills/exhaustive-research ~/.claude/skills/exhaustive-research
 ```
 
-Windows の Git Bash では、開発者モードを有効にして `MSYS=winsymlinks:nativestrict` を付ける。
+Windows では、symlink の権限が無ければジャンクションで張る（PowerShell）：
+
+```powershell
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\exhaustive-research" -Target "<このリポジトリ>\skills\exhaustive-research"
+```
 
 ## 段
 
