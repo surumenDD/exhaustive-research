@@ -26,7 +26,7 @@ low の 1 周目で、話題が大きい（新しい候補が多く出続ける�
 
 0. **着手**：目的を一文で書く。発言の原文図鑑を作って読む（`scripts/user_statements.py`）。情報の種類を挙げ、`scripts/route_ledger.py init <dir> --level <段> --kinds …` で必須の経路を台帳の計画に並べる。語の表と既知の一覧を作る。
 1. **計画**：担当に分け、台帳の残りの経路と、目録に無い新しい経路（med・high）を割り当てる。前の周の先回りの一覧を入れる。
-2. **実行**：並列で進める。原文は imozuru の fetch.py・ingest.py で保存する。経路を試すたびに `route_ledger.py add`（0 件も書く）。
+2. **実行**：並列で進める。原文は imozuru の fetch.py・ingest.py で保存する。経路を試すたびに `route_ledger.py add`（0 件も書く）。間隔は `references/etiquette.md` に従う（利用者のアカウントを誤 BAN から守る最低限。遅くしすぎない。速さはサイトを分けた並列で稼ぐ）。
 3. **壁**：`references/walls.md` の次の手を全部試す。越えない線は同じ文書の冒頭に書いたものだけ。
 4. **確かめ**：下請けの「無い」「推定」は、親が原文で確かめ直してから書く。
 5. **判定**：`route_ledger.py check <dir> --round N`。med・high は `scripts/known_ratio.py <project_dir> --level <段>` も。残りの一覧を更新する。
